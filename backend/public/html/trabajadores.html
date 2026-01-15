@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Área de Trabajadores</title>
+<link rel="stylesheet" href="../css/trabajadores.css">
+</head>
+<body>
+
+<h1>Área de Trabajadores</h1>
+
+<div class="container">
+  <!-- 1. Cuadro de texto -->
+  <div class="box">
+    <h2>Mensajes / Información</h2>
+    <textarea placeholder="Escribe aquí cualquier información importante..."></textarea>
+  </div>
+
+  <!-- 2. Blog de notas -->
+  <div class="box">
+    <h2>Notas</h2>
+    <input type="text" id="noteInput" placeholder="Escribe una nota">
+    <button onclick="saveNote()">Añadir</button>
+    <ul id="notesList"></ul>
+  </div>
+
+  <!-- 3. Calendario -->
+  <div class="box calendar-section">
+    <h2>Calendario de citas</h2>
+    <input type="date" id="calendar">
+    <input type="text" id="appointment" placeholder="Nombre del cliente">
+    <button onclick="saveAppointment()">Añadir cita</button>
+    <ul id="appointmentsList"></ul>
+  </div>
+
+  <!-- 4. Valoración de clientes -->
+  <div class="box">
+    <h2>Valoración de clientes</h2>
+    <div class="stars">
+      <span onclick="saveRating(1)">&#9733;</span>
+      <span onclick="saveRating(2)">&#9733;</span>
+      <span onclick="saveRating(3)">&#9733;</span>
+      <span onclick="saveRating(4)">&#9733;</span>
+      <span onclick="saveRating(5)">&#9733;</span>
+    </div>
+    <p id="ratingValue">0 estrellas</p>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Plataforma SaaS PYME</p>
+</footer>
+
+<script src="../js/trabajadores.js"></script>
+</body>
+</html>

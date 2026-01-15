@@ -1,0 +1,31 @@
+img{
+    width: 100%;
+}
+.dp{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+}
+.lg-dp{
+    text-align: center;
+}
+.caja-dp{
+    width: 80%;
+    margin: 70px auto;
+}
+.sexo{
+    display: flex;
+}
+.lg-pg{
+    text-align: center;
+    margin-bottom: 20px;
+}
+.caja-pg{
+    width: 80%;
+    margin: auto;
+}
+.cajon-pg{
+    margin-bottom: 10px;
+}
+.input-pg{
+    margin-bottom: 20px;
+}

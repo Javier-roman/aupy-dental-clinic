@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toothire | Login y Registro</title>
+  <link rel="stylesheet" href="../css/stylelogin.css">
+</head>
+<body>
+  <div class="ct">
+    <!-- LOGIN -->
+    <div class="fx log">
+      <form id="formLogin">
+        <h1>Entrar</h1>
+        <div class="in">
+          <input type="email" name="email" placeholder="Correo" required>
+        </div>
+        <div class="in">
+          <input id="password" type="password" name="password" placeholder="Contraseña" required>
+          <img class="ojo " src="../img/ojocerrado.png" alt="ojo cerrado">
+        </div>
+        <div class="olv">
+          <a href="#">¿Olvidaste la contraseña?</a>
+        </div>
+        <button type="submit" class="bt">Iniciar sesión</button>
+        <p id="loginMsg" class="msg"></p>
+      </form>
+    </div>
+
+    <!-- REGISTRO -->
+    <div class="fx reg">
+      <form id="formRegistro">
+        <h1>Registrarse</h1>
+        <div class="in">
+          <input type="text" name="nombre" placeholder="Nombre" required>
+        </div>
+        <div class="in">
+          <input type="text" name="apellido" placeholder="Apellido" required>
+        </div>
+        <div class="in">
+          <input type="email" name="email" placeholder="Correo" required>
+        </div>
+        <div class="in2">
+          <input class="psw2" id="password" type="password" name="password" placeholder="Contraseña" required>
+          <img class="ojo2" src="../img/ojocerrado.png" alt="ojo cerrado">
+        </div>
+        <div class="in">
+          <input type="tel" name="telefono" placeholder="Teléfono">
+        </div>
+        <button type="submit" class="bt">Registrarse</button>
+        <p id="regMsg" class="msg"></p>
+      </form>
+    </div>
+
+    <div class="tg">
+      <div class="tg-l">
+        <h1>¡Bienvenido!</h1>
+        <p>¿No tienes cuenta?</p>
+        <button class="bt reg-bt">Registrarse</button>
+      </div>
+
+      <div class="tg-r">
+        <h1>¡Hola de nuevo!</h1>
+        <p>¿Ya tienes cuenta?</p>
+        <button class="bt log-bt" type="submit">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+<script>
+  // Registro
+  document.getElementById("formRegistro").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+
+    try {
+      const res = await fetch("/api/registro", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+        credentials: "include"
+      });
+
+      const json = res.ok ? await res.json() : { error: await res.text() };
+      const msg = document.getElementById("regMsg");
+      msg.textContent = json.mensaje || json.error;
+      msg.style.color = json.error ? "red" : "green";
+
+      if (json.redirect) setTimeout(() => window.location.href = json.redirect, 1000);
+    } catch (err) {
+      console.error("Error en registro:", err);
+    }
+  });
+
+  // Login
+  document.getElementById("formLogin").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+
+    try {
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+        credentials: "include"
+      });
+
+      const json = res.ok ? await res.json() : { error: await res.text() };
+      const msg = document.getElementById("loginMsg");
+      msg.textContent = json.mensaje || json.error;
+      msg.style.color = json.error ? "red" : "green";
+
+      if (json.redirect) setTimeout(() => window.location.href = json.redirect, 1000);
+    } catch (err) {
+      console.error("Error en login:", err);
+    }
+  });
+
+  // Comprobar sesión (opcional, si lo necesitas al cargar la página)
+  async function comprobarSesion() {
+    try {
+      const res = await fetch("/api/sesion", { method: "GET", credentials: "include" });
+      if (res.ok) {
+        const json = await res.json();
+        console.log("Sesión activa:", json.user);
+      } else {
+        console.log("No hay sesión activa");
+      }
+    } catch (err) {
+      console.error("Error comprobando sesión:", err);
+    }
+  }
+
+  // Llamar a la comprobación al cargar la página
+  comprobarSesion();
+</script>
+
+  
+</body>
+</html>

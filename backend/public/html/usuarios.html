@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Usuarios</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* Estilo para fila seleccionada */
+    .fila-seleccionada {
+      background-color: #d0f0ff;
+    }
+    .botones-globales {
+      margin: 1rem 0;
+      display: flex;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header style="display: flex; align-items: center; gap: 20px; padding: 10px 20px; background-color: #38bdf8;">
+    <!-- Logo a la izquierda -->
+    <a href="http://localhost:3000/" style="display: flex; align-items: center;">
+      <img src="../img/img_of.png" alt="Inicio" style="width:75px; height:75px; cursor:pointer;">
+    </a>
+    <!-- Título al lado del logo -->
+    <h1 style="color: white; margin: 0; font-size: 2rem;">Usuarios Higienistas</h1>
+  </header>
+
+  <section class="seccion">
+    <div class="botones-globales">
+      <button id="btnEditar" class="btn-usuario" disabled><span>✏️</span>Editar usuario</button>
+      <button id="btnEliminar" class="btn-usuario" disabled><span>🗑️</span>Eliminar usuario</button>
+    </div>
+    
+
+    <table id="tablaUsuarios" border="1" style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr id="cabeceraTabla"></tr>
+      </thead>
+      <tbody id="cuerpoTabla"></tbody>
+    </table>
+  </section>
+
+  <script>
+    let usuarioSeleccionado = null;
+
+    async function cargarUsuarios() {
+      try {
+        const res = await fetch('/api/higienistas', { credentials: 'include' });
+
+        let data;
+        try {
+          data = await res.json();
+        } catch {
+          alert('Error: no se recibió JSON válido. ¿Estás autenticado como administrador?');
+          return;
+        }
+
+        if (!res.ok || data.error) {
+          alert(data.error || 'No autorizado');
+          return;
+        }
+
+        const tablaCabecera = document.getElementById('cabeceraTabla');
+        const tablaCuerpo = document.getElementById('cuerpoTabla');
+
+        tablaCabecera.innerHTML = '';
+        tablaCuerpo.innerHTML = '';
+        usuarioSeleccionado = null;
+        document.getElementById('btnEditar').disabled = true;
+        document.getElementById('btnEliminar').disabled = true;
+
+        if (data.higienistas.length === 0) return;
+
+        const campos = ['nombre', 'apellido', 'email', 'telefono'];
+
+        // Cabecera
+        campos.forEach(campo => {
+          const th = document.createElement('th');
+          th.textContent = campo.charAt(0).toUpperCase() + campo.slice(1);
+          tablaCabecera.appendChild(th);
+        });
+
+        // Cuerpo
+        data.higienistas.forEach(h => {
+          const tr = document.createElement('tr');
+          campos.forEach(campo => {
+            const td = document.createElement('td');
+            td.textContent = h[campo] || '';
+            tr.appendChild(td);
+          });
+
+          // Seleccionar fila al hacer click
+          tr.addEventListener('click', () => {
+            Array.from(tablaCuerpo.children).forEach(f => f.classList.remove('fila-seleccionada'));
+            tr.classList.add('fila-seleccionada');
+            usuarioSeleccionado = h;
+            document.getElementById('btnEditar').disabled = false;
+            document.getElementById('btnEliminar').disabled = false;
+          });
+
+          tablaCuerpo.appendChild(tr);
+        });
+
+      } catch (err) {
+        console.error('Error cargando usuarios:', err);
+        alert('Error cargando usuarios.');
+      }
+    }
+
+    // Botón editar
+    document.getElementById('btnEditar').addEventListener('click', async () => {
+      if (!usuarioSeleccionado) return;
+      const usuario = usuarioSeleccionado;
+
+      const nuevoNombre = prompt("Nombre:", usuario.nombre);
+      const nuevoApellido = prompt("Apellido:", usuario.apellido);
+      const nuevoEmail = prompt("Email:", usuario.email);
+      const nuevoTelefono = prompt("Teléfono:", usuario.telefono);
+
+      if (!nuevoNombre || !nuevoApellido || !nuevoEmail) return;
+
+      try {
+        const res = await fetch(`/api/higienistas/${usuario.id_higienista}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            nombre: nuevoNombre,
+            apellido: nuevoApellido,
+            email: nuevoEmail,
+            telefono: nuevoTelefono
+          })
+        });
+
+        let data;
+        try { data = await res.json(); } catch { data = { error: res.statusText }; }
+
+        if (!res.ok || data.error) alert(data.error || 'Error editando usuario');
+        else cargarUsuarios();
+      } catch (err) {
+        console.error('Error editando usuario:', err);
+        alert('Error editando usuario.');
+      }
+    });
+
+    // Botón eliminar
+    document.getElementById('btnEliminar').addEventListener('click', async () => {
+      if (!usuarioSeleccionado) return;
+      const usuario = usuarioSeleccionado;
+
+      if (!confirm(`¿Seguro que quieres eliminar a ${usuario.nombre} ${usuario.apellido}?`)) return;
+
+      try {
+        const res = await fetch(`/api/higienistas/${usuario.id_higienista}`, {
+          method: 'DELETE',
+          credentials: 'include'
+        });
+
+        let data;
+        try { data = await res.json(); } catch { data = { error: res.statusText }; }
+
+        if (!res.ok || data.error) alert(data.error || 'Error eliminando usuario');
+        else cargarUsuarios();
+      } catch (err) {
+        console.error('Error eliminando usuario:', err);
+        alert('Error eliminando usuario.');
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', cargarUsuarios);
+  </script>
+</body>
+</html>

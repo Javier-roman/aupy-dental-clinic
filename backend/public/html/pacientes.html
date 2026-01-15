@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Pacientes</title>
+<!-- Enlace al CSS separado -->
+<link rel="stylesheet" href="../css/pacientes.css">
+</head>
+<body>
+
+<div id="panelBusqueda">
+  <input id="inputBuscar" placeholder="Buscar paciente...">
+  <ul id="listaPacientes"></ul>
+</div>
+
+<div id="panelFicha">
+  <h2>Ficha del paciente</h2>
+  <div id="fichaContenido" style="display:none;">
+    <label>Nombre</label>
+    <input id="fNombre">
+
+    <label>Apellido</label>
+    <input id="fApellido">
+
+    <label>Email</label>
+    <input id="fEmail">
+
+    <label>Teléfono</label>
+    <input id="fTelefono">
+
+    <label>Fecha Nacimiento</label>
+    <input id="fNacimiento" type="date">
+
+    <button id="btnGuardar">Guardar cambios</button>
+  </div>
+</div>
+
+<script src="../js/buscador.js"></script>
+</body>
+</html>

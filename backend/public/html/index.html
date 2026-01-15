@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Toothire</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+ <header class="cabecera">
+  
+  <nav class="botones-arriba">
+    <a id="loginLink" href="../html/login.html" class="boton-menu">Login/Registro</a>
+    <span id="userInfo" class="boton-menu usuarios" style="display:none;"></span>
+    <a id="pacientesBtn" href="../html/cajas.html" class="boton-menu pacientes" style="display:none;">Pacientes</a>
+    <!-- Dentro de tu nav .botones-arriba -->
+    <a id="usuariosBtn" href="../html/usuarios.html" class="boton-menu usuarios" style="display:none;">Usuarios</a>
+
+    <button id="logoutBtn" class="boton-menu usuarios" style="display:none;">Cerrar sesión</button>
+  </nav>
+  
+  <h1>
+    Porque cada <span class="resaltado">sonrisa</span> cuenta, y 
+    la tuya nos <span class="resaltado">inspira.</span>
+  </h1>
+  <p>Cuidar tu sonrisa es cuidar de los tuyos.</p>
+</header>
+
+  <nav class="navegacion">
+    <a href="#seccion-objetivo">Filosofía</a>
+    <a href="#seccion-funcionalidades">Tratamientos</a>
+    <a href="#seccion-precios">Planes</a>
+    <a href="#seccion-ventajas">Ventajas</a>
+    <a href="#seccion-contacto">Contacto</a>
+  </nav>
+
+<section id="seccion-objetivo" class="seccion">
+  <h2 class="titulo-seccion">Cuidamos tu Sonrisa</h2>
+  <p>
+    En <b>Toothire</b> combinamos la prevención, 
+    la tecnología y el cuidado humano para mantener tu salud bucodental 
+    en su mejor estado. Nuestro objetivo es ofrecerte una experiencia 
+    relajada y profesional, desde la primera visita.
+  </p>
+
+  <div class="contenedor-logo">
+    <img src="../img/logito.png" alt="Logo Clínica Dental Sonrisa Sana" class="logo-objetivo">
+  </div>
+</section>
+
+  <section id="seccion-funcionalidades" class="seccion">
+    <h2 class="titulo-seccion">Nuestros Tratamientos</h2>
+    <div class="contenedor-tarjetas">
+      <div class="tarjeta-3d">
+        <div class="contenido-tarjeta">
+          <h3>Higiene Dental</h3>
+          <p>Limpiezas profesionales y consejos personalizados para mantener una sonrisa sana.</p>
+        </div>
+      </div>
+      <div class="tarjeta-3d">
+        <div class="contenido-tarjeta">
+          <h3>Estética Dental</h3>
+          <p>Blanqueamientos y carillas para realzar la belleza natural de tu sonrisa.</p>
+        </div>
+      </div>
+      <div class="tarjeta-3d">
+        <div class="contenido-tarjeta">
+          <h3>Revisiones Preventivas</h3>
+          <p>Revisiones periódicas para detectar a tiempo cualquier problema bucal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="seccion-precios" class="seccion">
+    <h4 class="titulo-seccion">Planes Dentales</h4>
+    <div class="contenedor-resplandor">
+  <div class="contenido-resplandor">
+    <h4>Plan Sonrisa Básica</h4>
+    <p class="precio">0€ <span>/mes</span></p>
+    <ul>
+      <li>✅ Pulido de obturaciones</li>
+      <li>✅ Limpiezas de profilaxis</li>
+      <li>✅ Aplicación de flúor</li>
+    </ul>
+    <button class="boton-cta">Pide tu cita</button>
+  </div>
+</div>
+
+<div class="contenedor-resplandor">
+  <div class="contenido-resplandor">
+    <h4>Plan Sonrisa Premium</h4>
+    <p class="precio">0€ <span>/mes</span></p>
+    <ul>
+      <li>✅ Curetajes</li>
+      <li>✅ Selladores de fosas y fisuras</li>
+      <li>✅ Pegado de gemas dentales</li>
+    </ul>
+    <button class="boton-cta">Pide tu cita</button>
+  </div>
+</div>
+
+<div class="contenedor-resplandor">
+  <div class="contenido-resplandor">
+    <h4>Plan Sonrisa Superior</h4>
+    <p class="precio">0€ <span>/mes</span></p>
+    <ul>
+      <li>✅ Raspado y alisado radicular</li>
+      <li>✅ Toma de impresiones</li>
+      <li>✅ Limpiezas de profilaxis</li>
+    </ul>
+    <button class="boton-cta">Pide tu cita</button>
+  </div>
+</div>
+
+
+        
+        
+      </div> 
+    </div>
+    
+  </section>
+  
+  <section id="seccion-ventajas" class="seccion">
+    <div class="contenedor-wow">
+      <h2 class="titulo-seccion">Tu Bienestar, Nuestra Prioridad</h2>
+      <div class="grid-wow">
+        <div class="tarjeta-wow">
+          <h4>Atención Personalizada</h4>
+          <p>Nos adaptamos a ti, con tratamientos cómodos y sin dolor.</p>
+        </div>
+        <div class="tarjeta-wow">
+          <h4>Tecnología Avanzada</h4>
+          <p>Equipos de última generación para ofrecerte precisión y seguridad.</p>
+        </div>
+        <div class="tarjeta-wow">
+          <h4>Ambiente Relajante</h4>
+          <p>Espacios diseñados para tu confort, con una atmósfera tranquila y limpia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="seccion-contacto" class="seccion">
+    <h2 class="titulo-seccion">Pide tu Cita</h2>
+    <p>¿Quieres más información o agendar tu limpieza dental? Escríbenos:</p>
+    <form class="formulario-contacto">
+      <input type="text" placeholder="Tu nombre" required>
+      <input type="email" placeholder="Tu correo" required>
+      <textarea placeholder="Tu mensaje"></textarea>
+      <button type="submit" class="boton-enviar">Enviar</button>
+    </form>
+  </section>
+
+  <footer class="pie-pagina">
+    <p>© 2025 Clínica Dental Toothire — Tu sonrisa, nuestra prioridad.</p>
+  </footer>
+
+  <script src="../js/script.js"></script>
+  <script>
+    async function comprobarSesion() {
+      try {
+        const res = await fetch('/api/sesion', { credentials: 'include' });
+        const data = await res.json();
+    
+        const loginLink = document.getElementById('loginLink');
+        const userInfo = document.getElementById('userInfo');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const pacientesBtn = document.getElementById('pacientesBtn');
+        const usuariosBtn = document.getElementById('usuariosBtn'); // NUEVO
+    
+        if (data.user) {
+          loginLink.style.display = 'none';
+          userInfo.style.display = 'inline-block';
+          logoutBtn.style.display = 'inline-block';
+          pacientesBtn.style.display = 'inline-block';
+    
+          // Mostrar botón Usuarios solo a admin
+          if (data.user.rol === 'Administrador') {
+            usuariosBtn.style.display = 'inline-block';
+          }
+    
+          userInfo.textContent = `👋 ${data.user.nombre} ${data.user.apellido || ''}`;
+        } else {
+          loginLink.style.display = 'inline-block';
+          userInfo.style.display = 'none';
+          logoutBtn.style.display = 'none';
+          pacientesBtn.style.display = 'none';
+          usuariosBtn.style.display = 'none';
+        }
+      } catch (err) {
+        console.error('Error comprobando sesión:', err);
+      }
+    }
+    
+    // 🔹 Cerrar sesión
+    document.getElementById('logoutBtn')?.addEventListener('click', async () => {
+      const res = await fetch('/api/logout', {
+        method: 'POST',
+        credentials: 'include'
+      });
+      const data = await res.json();
+      alert(data.mensaje || 'Sesión cerrada');
+      location.reload();
+    });
+    
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(comprobarSesion, 500);
+    });
+
+
+
+    async function comprobarSesion() {
+  try {
+    const res = await fetch('/api/sesion', { credentials: 'include' });
+    
+    // Si la respuesta no es 200, simulamos JSON vacío
+    if (!res.ok) {
+      console.warn('No autenticado o error en sesión');
+      return;
+    }
+
+    const data = await res.json();
+
+    const loginLink = document.getElementById('loginLink');
+    const userInfo = document.getElementById('userInfo');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const pacientesBtn = document.getElementById('pacientesBtn');
+    const usuariosBtn = document.getElementById('usuariosBtn');
+
+    if (data.user) {
+      loginLink.style.display = 'none';
+      userInfo.style.display = 'inline-block';
+      logoutBtn.style.display = 'inline-block';
+      pacientesBtn.style.display = 'inline-block';
+
+      if (data.user.rol === 'Administrador') usuariosBtn.style.display = 'inline-block';
+      userInfo.textContent = `👋 ${data.user.nombre} ${data.user.apellido || ''}`;
+    } else {
+      loginLink.style.display = 'inline-block';
+      userInfo.style.display = 'none';
+      logoutBtn.style.display = 'none';
+      pacientesBtn.style.display = 'none';
+      usuariosBtn.style.display = 'none';
+    }
+  } catch (err) {
+    console.error('Error comprobando sesión:', err);
+  }
+}
+
+    </script>
+    
+    
+</body>
+</html>

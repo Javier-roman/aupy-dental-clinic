@@ -1,0 +1,12 @@
+# Node
+backend/node_modules/
+
+# Docker / MySQL
+mysql_data/
+
+# Frontend temporal / repositorios internos
+asistencia-escolar-docker/.git
+frontend/node_modules/
+
+# Logs
+*.log

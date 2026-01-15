@@ -1,0 +1,437 @@
+/* PALETA FRESCA Y LIMPIA (azules y blancos) */
+:root {
+  --primary-color: #38bdf8; /* Azul claro */
+  --secondary-color: #0ea5e9; /* Azul intenso */
+  --accent-color: #06b6d4; /* Azul agua */
+  --light-bg: #f8fafc;
+  --text-dark: #1e293b;
+  --white: #ffffff;
+}
+
+/* ESTILO GENERAL */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--light-bg);
+  color: var(--text-dark);
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+/* CABECERA */
+.cabecera {
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  color: var(--white);
+  padding: 4rem 2rem 3rem;
+  text-align: center;
+  position: relative;
+}
+
+.logo-clinica {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 120px;
+  height: auto;
+}
+.contenedor-logo {
+  text-align: center;
+  margin-top: 38px;
+    margin-bottom: -100px;
+}
+
+.logo-objetivo {
+  width: 20%;        
+  height: auto;
+  border-radius: 12px;  
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3)); 
+  transition: transform 0.3s ease;
+}
+
+.logo-objetivo:hover {
+  transform: scale(1.05); 
+}
+
+/* BOTONES SUPERIORES */
+.botones-arriba {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+/* ================= Botones de navegación superiores uniformes ================= */
+.botones-arriba a,
+.botones-arriba button,
+.botones-arriba #userInfo {
+  background-color: var(--white);
+  color: var(--secondary-color);
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+/* Quitar estilos por defecto del botón */
+.botones-arriba button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit; /* importante para que use la misma fuente que los links */
+  font-size: 1rem;      /* ajustar tamaño igual a los enlaces */
+  line-height: normal;
+}
+
+/* Efecto hover */
+.botones-arriba a:hover,
+.botones-arriba button:hover,
+.botones-arriba #userInfo:hover {
+  background-color: var(--secondary-color);
+  color: var(--white);
+  transform: translateY(-2px);
+  cursor: pointer; /* para que #userInfo también muestre el cursor */
+}
+
+/* TÍTULO */
+.cabecera h1 {
+  font-size: 2.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.cabecera p {
+  font-size: 1.2rem;
+}
+
+/* EFECTO DE RESALTADO */
+.resaltado {
+  background-image: linear-gradient(to right, var(--white), var(--accent-color));
+  background-size: 0% 3px;
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  transition: background-size 0.6s ease-in-out;
+  padding-bottom: 4px;
+}
+
+.resaltado.visible {
+  background-size: 100% 3px;
+}
+
+/* NAVEGACIÓN */
+.navegacion {
+  background: var(--secondary-color);
+  padding: 1rem;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navegacion a {
+  color: var(--white);
+  margin: 0 1rem;
+  text-decoration: none;
+  font-weight: 600;
+  transition: opacity 0.3s;
+}
+
+.navegacion a:hover {
+  opacity: 0.8;
+}
+
+/* SECCIONES */
+.seccion {
+  padding: 4rem 2rem;
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+.titulo-seccion {
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  color: var(--secondary-color);
+}
+
+/* TARJETAS 3D */
+.contenedor-tarjetas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  perspective: 1000px;
+}
+
+.tarjeta-3d {
+  width: 250px;
+  height: 230px;
+  background: var(--white);
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+}
+
+.tarjeta-3d:hover {
+  transform: translateY(-10px) scale(1.05);
+}
+
+.contenido-tarjeta {
+  padding: 2rem;
+  transform: translateZ(40px);
+}
+
+.contenido-tarjeta h3 {
+  color: var(--secondary-color);
+  font-size: 1.3rem;
+}
+
+/* 🦷 SECCIÓN PLANES DENTALES / WOW */
+.contenedor-wow {
+  position: relative;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: #fff;
+  padding: 6rem 2rem;
+  overflow: hidden;
+  animation: gradiente-animado 8s ease infinite;
+  background-size: 200% 200%;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Fondo animado */
+@keyframes gradiente-animado {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Título destacado */
+.contenedor-wow .titulo-seccion {
+  color: #ffffff;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+  font-weight: bold;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+/* Rejilla de tarjetas */
+.grid-wow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Tarjetas con efecto cristal */
+.tarjeta-wow {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 2rem;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  color: #ffffff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta-wow h4 {
+  font-size: 1.4rem;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.tarjeta-wow p {
+  color: #e2e8f0;
+}
+
+.tarjeta-wow:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+/* Partículas */
+.contenedor-wow .particle {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  animation: floatParticle linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Animación partículas */
+@keyframes floatParticle {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  50% { transform: translateY(-100vh) scale(1.3); opacity: 0.5; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* FORMULARIO */
+form {
+  max-width: 500px;
+  margin: 2rem auto 0;
+}
+
+form input, form textarea, form button {
+  width: 100%;
+  margin: 0.5rem 0;
+  padding: 0.9rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+form button {
+  background: var(--secondary-color);
+  color: var(--white);
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+form button:hover {
+  background: var(--accent-color);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 2rem;
+  background: var(--secondary-color);
+  color: var(--white);
+  font-weight: 500;
+}
+
+
+/* === SECCIÓN PLANES DENTALES (corregida y con contraste mejorado) === */
+#seccion-precios {
+  position: relative;
+  background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+  background-size: 200% 200%;
+  animation: gradiente-animado 10s ease infinite;
+  color: #fff;
+  text-align: center;
+  padding: 4rem 1rem;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+@keyframes gradiente-animado {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 🔹 Título visible y con contraste */
+#seccion-precios .titulo-seccion {
+  color: #ffffff;
+  font-size: 2.2rem;
+  font-weight: 700;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.5); /* Sombras oscuras */
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 2;
+  letter-spacing: 0.5px;
+}
+
+/* Caja con fondo más visible */
+.contenedor-resplandor {
+  display: inline-block;
+  background: rgba(10, 30, 60, 0.9); /* Fondo oscuro sólido */
+  color: #fff;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+  max-width: 320px;
+  margin: auto;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contenedor-resplandor:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.25);
+}
+
+/* Contenido interno */
+.contenido-resplandor h3 {
+  font-size: 1.6rem;
+  margin-bottom: 0.8rem;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.contenido-resplandor .precio {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #00e5ff;
+  margin: 0.5rem 0 1rem;
+}
+
+.contenido-resplandor .precio span {
+  font-size: 1rem;
+  color: #cce7ff;
+}
+
+.contenido-resplandor ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.contenido-resplandor li {
+  margin: 0.4rem 0;
+  color: #e0f7ff;
+}
+
+/* Botón */
+.boton-cta {
+  background-color: #00b4d8;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: bold;
+}
+
+.boton-cta:hover {
+  background-color: #0096c7;
+  transform: translateY(-2px);
+}
+
+/* Botones de editar y eliminar en usuarios.html */
+.btn-usuario {
+  background-color: var(--white);
+  color: var(--secondary-color);
+  border: 2px solid var(--secondary-color);
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: 'Segoe UI', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.btn-usuario:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-usuario:hover:not(:disabled) {
+  background-color: var(--secondary-color);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.btn-usuario span {
+  margin-right: 6px;
+  font-size: 1.1rem;
+}
