@@ -4,9 +4,22 @@ backend/node_modules/
 # Docker / MySQL
 mysql_data/
 
+# Variables de entorno (nunca subir al repo)
+.env
+.env.local
+.env.production
+
+# Datos de base de datos (pueden contener info de pacientes)
+aupy.sql
+*.sql
+
+# Uploads de pacientes
+backend/uploads/
+
 # Frontend temporal / repositorios internos
 asistencia-escolar-docker/.git
 frontend/node_modules/
 
 # Logs
 *.log
+

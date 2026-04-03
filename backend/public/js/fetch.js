@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const datos = { nombre, correo, mensaje };
 
     try {
-      const res = await fetch('http://localhost:3000/api/contacto', {
+      const res = await fetch('http://100.80.8.77:3000/api/contacto', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(datos)

@@ -30,7 +30,7 @@ app.use((req, res, next) => {
 // ================== Sesión ==================
 app.use(session({
   name: 'toothire.sid',
-  secret: 'mi_secreto',
+  secret: process.env.SESSION_SECRET || 'CAMBIA_ESTE_SECRETO',
   resave: false,
   saveUninitialized: false,
   cookie: {
@@ -185,15 +185,15 @@ app.post('/api/contacto', async (req, res) => {
   const transporter = nodemailer.createTransport({
     service: 'Gmail',
     auth: {
-      user: 'javieroman1972@gmail.com',
-      pass: 'tacu cxme hwso mskd'
+      user: process.env.SMTP_USER || 'TU_EMAIL_AQUI',
+      pass: process.env.SMTP_PASS || 'TU_APP_PASSWORD_AQUI'
     }
   });
 
   try {
     await transporter.sendMail({
       from: correo,
-      to: 'javieroman1972@gmail.com',
+      to: process.env.SMTP_USER || 'TU_EMAIL_AQUI',
       subject: `Nuevo mensaje de ${nombre}`,
       text: `De: ${nombre}\nCorreo: ${correo}\n\nMensaje:\n${mensaje}`
     });
@@ -364,7 +364,9 @@ app.all(/^(?!\/api).*/, (req, res) => {
 (async () => {
   try {
     await connectToDatabase();
-    app.listen(PORT, () => console.log(`🚀 Servidor corriendo en http://localhost:${PORT}`));
+   app.listen(PORT, '0.0.0.0', () => {
+  console.log(`🚀 Servidor corriendo y aceptando conexiones externas en puerto ${PORT}`);
+});
   } catch (err) {
     console.error('❌ Error iniciando la aplicación:', err);
     process.exit(1);
